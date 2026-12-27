@@ -63,6 +63,8 @@ flowchart LR
   V -->|same calculations for API| C
 ```
 
+![CloudWise architecture](docs/architecture.png)
+
 The browser holds an unsaved form only while the page is open. Saved scenarios live in MongoDB Atlas; the server does not keep user sessions. There is no login. The code is grouped by purpose:
 
 The browser also runs the same pure calculations for an immediate preview; the API recalculates submitted workloads on the server.
@@ -149,8 +151,9 @@ The workload results also include a 36-month cumulative on-premise/cloud break-e
 
 ## Links
 
-- Live app: add the Vercel deployment URL after deployment.
-- Source repository: add the repository URL after publishing it.
+- [Live demo](https://YOUR-APP.vercel.app)
+- [Health endpoint](https://YOUR-APP.vercel.app/health)
+- [Source repository](https://github.com/vishesh007-kr/cloudwise)
 - [Vercel Hobby](https://vercel.com/docs/plans/hobby)
 - [MongoDB Atlas M0](https://www.mongodb.com/docs/atlas/tutorial/deploy-free-tier-cluster/)
 - [Next.js App Router](https://nextjs.org/docs/app)
