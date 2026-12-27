@@ -87,6 +87,27 @@ test("OS control forces IaaS and campus peak ratio selects hybrid cloud", () => 
   assert.equal(result.deployment.model, "Hybrid cloud");
 });
 
+test("service recommendation chooses cheaper PaaS even when PaaS has SLA breaches", () => {
+  const hourlyRps = Array(24).fill(0);
+  hourlyRps[12] = 211;
+  const result = recommendWorkload(makeWorkload({ users: 100, hourlyRps }));
+
+  assert.equal(result.service.model, "PaaS");
+  assert.ok(result.service.monthlyCosts.paas < result.service.monthlyCosts.saas);
+  assert.ok(result.service.monthlyCosts.paasSlaBreachHours > 0);
+  assert.match(result.service.reason, /Warning:.*demand unmet/);
+});
+
+test("service recommendation chooses cheaper SaaS and still warns about PaaS breaches", () => {
+  const hourlyRps = Array(24).fill(0);
+  hourlyRps[12] = 211;
+  const result = recommendWorkload(makeWorkload({ users: 1, hourlyRps }));
+
+  assert.equal(result.service.model, "SaaS");
+  assert.ok(result.service.monthlyCosts.saas < result.service.monthlyCosts.paas);
+  assert.match(result.service.reason, /Warning:.*demand unmet/);
+});
+
 test("elasticity reports savings, peak waste, and breach hours for a sharp PaaS peak", () => {
   const hourlyRps = Array(24).fill(0);
   hourlyRps[12] = 211;

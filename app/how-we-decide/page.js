@@ -9,7 +9,7 @@ const rules = [
   },
   {
     title: "2. Check operating-system control",
-    text: "If OS control is needed, recommend IaaS. Otherwise check whether PaaS can serve the hourly demand with its one-instance-per-hour scale-up rule and next-hour activation. If that causes any SLA breach hours, recommend SaaS because it has unlimited capacity, even if its estimate costs more. If PaaS meets demand, compare the estimated monthly costs and recommend the cheaper model. PaaS includes estimated compute, storage, and transfer; SaaS is priced per user.",
+    text: "If OS control is needed, recommend IaaS. Otherwise compare the estimated monthly PaaS and SaaS costs and recommend the cheaper model. PaaS includes estimated compute, storage, and transfer; SaaS is priced per user and has unlimited capacity. Mention any PaaS SLA breach hours as a warning in the reason, but do not use them to choose the model.",
   },
   {
     title: "3. Check campus data requirements",

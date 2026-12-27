@@ -35,7 +35,7 @@ All rates and assumptions used by the calculator are in [`config/rates.js`](conf
 - Reserved-only IaaS and on-premise are sized for peak demand. Reserved IaaS is charged for all 720 hours after its 40% discount.
 - Storage and transfer apply to IaaS and PaaS, not SaaS or on-premise.
 - PaaS cost and breach estimates use the steady repeating 24-hour curve, with hour 0 wrapping from hour 23, then multiply daily results by 30.
-- For the service recommendation, OS control selects IaaS. Otherwise, PaaS is checked for SLA breaches. Any PaaS breach selects unlimited-capacity SaaS; if PaaS meets demand, the lower estimated monthly PaaS/SaaS cost wins.
+- For the service recommendation, OS control selects IaaS. Otherwise, the lower estimated monthly PaaS/SaaS cost wins. PaaS SLA breach hours are included as a warning in the reason and do not change the cost-based choice.
 - For deployment, campus-only data selects private cloud, or hybrid cloud when peak/average is at least 3. Otherwise, shared organisations select community cloud. Public cloud is the default. If campus data and shared organisations are both selected, the campus rule takes priority.
 - The elasticity baseline provisions the peak needed-instance count for all 720 hours. Waste percentage = `(fixed-peak instance-hours - needed instance-hours) / fixed-peak instance-hours`. Savings compare fixed-peak with elastic compute using the same hourly instance price.
 - The reserved/on-demand optimizer checks each VM size and distinct serving count. The reserved portion is billed for 720 hours at 40% off; on-demand covers serving instances above the reserved count. IaaS SLA hours still follow the IaaS serving rule.
